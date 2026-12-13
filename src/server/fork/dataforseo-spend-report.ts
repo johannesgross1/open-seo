@@ -17,11 +17,11 @@ export function monthsAgo(count: number): string {
 }
 
 export async function getDataforseoSpendReport(input: {
-  organizationId: string;
+  access: Parameters<typeof ProjectService.listProjects>[0];
   fromMonth: string;
   toMonth: string;
 }) {
-  const projects = await ProjectService.listProjects(input.organizationId);
+  const projects = await ProjectService.listProjects(input.access);
   const names = new Map(projects.map((p) => [p.id, p.name]));
   const spend = await getDataforseoSpend({
     fromMonth: input.fromMonth,

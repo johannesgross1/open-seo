@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { cn } from "cn";
-import { SectionHeader } from "@/client/components/PageHeader";
 import { QueryState } from "@/client/components/QueryState";
+import { Section } from "@/client/features/settings/optic/layout";
 import {
   Table,
   TableBody,
@@ -78,14 +78,17 @@ export function DataforseoSpendSettings() {
   });
 
   return (
-    <section id={DATAFORSEO_COSTS_ANCHOR} className="scroll-mt-6 space-y-3">
-      <SectionHeader
-        title="DataForSEO costs"
-        hint="What DataForSEO charged this install, from its own call log: raw provider prices, no markup. Months before the log was added show nothing."
-      />
+    <Section
+      id={DATAFORSEO_COSTS_ANCHOR}
+      title="DataForSEO costs"
+      description="What DataForSEO charged this install, from its own call log: raw provider prices, no markup. Months before the log was added show nothing."
+    >
       <QueryState
         query={spendQuery}
         errorFallback="We couldn't load the DataForSEO costs."
+        loading={
+          <p className="text-sm text-muted-foreground">Loading costs…</p>
+        }
       >
         {(report) => {
           const totals = new Map(
@@ -202,6 +205,6 @@ export function DataforseoSpendSettings() {
           );
         }}
       </QueryState>
-    </section>
+    </Section>
   );
 }

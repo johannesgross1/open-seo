@@ -12,7 +12,7 @@ export const getForkDataforseoSpend = createServerFn({ method: "GET" })
   .validator(z.object({ months: z.number().int().min(1).max(24) }))
   .handler(({ context, data }) =>
     getDataforseoSpendReport({
-      organizationId: context.organizationId,
+      access: context,
       fromMonth: monthsAgo(data.months - 1),
       toMonth: monthsAgo(0),
     }),

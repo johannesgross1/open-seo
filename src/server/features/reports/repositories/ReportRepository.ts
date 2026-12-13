@@ -21,6 +21,7 @@ const metadataColumns = {
   createdBy: reports.createdBy,
   createdByUserId: reports.createdByUserId,
   sizeBytes: reports.sizeBytes,
+  skillsOutdated: reports.skillsOutdated,
   shareToken: reports.shareToken,
   sharedAt: reports.sharedAt,
   createdAt: reports.createdAt,
@@ -144,6 +145,7 @@ async function insertReport(params: {
   createdBy: string;
   createdByUserId: string;
   sizeBytes: number;
+  skillsOutdated: boolean;
 }): Promise<void> {
   const now = new Date().toISOString();
   await db
@@ -163,6 +165,7 @@ async function updateReportContent(params: {
   skill: string | null;
   templateId: string | null;
   sizeBytes: number;
+  skillsOutdated: boolean;
 }): Promise<void> {
   await db
     .update(reports)
@@ -173,6 +176,7 @@ async function updateReportContent(params: {
       skill: params.skill,
       templateId: params.templateId,
       sizeBytes: params.sizeBytes,
+      skillsOutdated: params.skillsOutdated,
       updatedAt: new Date().toISOString(),
     })
     .where(

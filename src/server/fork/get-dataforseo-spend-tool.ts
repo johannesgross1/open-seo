@@ -62,7 +62,7 @@ export const getDataforseoSpendTool = {
   },
   handler: async (args: Args, context: ToolContext) => {
     const report = await getDataforseoSpendReport({
-      organizationId: context.auth.organizationId,
+      access: context.auth,
       fromMonth: args.fromMonth ?? monthsAgo(2),
       toMonth: args.toMonth ?? monthsAgo(0),
     });
